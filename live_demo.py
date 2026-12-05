@@ -132,7 +132,7 @@ def compose(cam, sim_img, snap, result, ctx, responder, sim, simulated_driver, s
         text(canvas, msg, 16, by + 38, WHITE, 0.9, 2)
     else:
         canvas[by:by + BANNER] = (40, 40, 40)
-        text(canvas, "V voice | C recalibrate | D simulated drowsy driver | R restart sim | Q quit",
+        text(canvas, "V voice | C recalibrate | D sim drowsy | R restart | N next scenario | Q quit",
              16, by + 34, (200, 200, 200), 0.5)
     return canvas
 
@@ -315,8 +315,8 @@ def main():
                     cm.speak("Recalibrating. Please look straight ahead.")
                 elif key == ord("d"):
                     simulated_driver = not simulated_driver
-                elif key == ord("r"):
-                    sim = make_sim(args) if args.sim == "builtin" else sim
+                elif key in (ord("r"), ord("n")):
+                    args.scenario = list(SCENARIOS)[(list(SCENARIOS).index(args.scenario) + 1) % len(SCENARIOS)] if key == ord("n") else args.scenario; sim = make_sim(args) if args.sim == "builtin" else sim
                     responder = Responder()
     finally:
         try:
